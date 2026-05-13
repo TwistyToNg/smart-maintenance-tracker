@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Tracker -  4</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Using Unicode icons instead of Font Awesome to avoid CDN issues -->
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen">
+            <div class="login-container">
+                <div class="login-header">
+                    <span class="icon">🔧</span>
+                    <h1>Maintenance Tracker</h1>
+                    <p>แจ้งซ่อม</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">ชื่อผู้ใช้งาน</label>
+                        <input type="text" id="username" name="username" required placeholder="กรอกชื่อผู้ใช้งาน">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="icon">🚪</span> เข้าสู่ระบบ
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboardScreen" class="screen hidden">
+            <header class="app-header">
+                <div class="header-content">
+                    <h1><span class="icon">🔧</span> Maintenance Tracker</h1>
+                    <div class="user-info">
+                        <span id="currentUser"></span>
+                        <button id="logoutBtn" class="btn btn-secondary btn-sm">
+                            <span class="icon">🚪</span> ออกจากระบบ
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <button id="newTicketBtn" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus-circle"></i> 4
+                    </button>
+                </section>
+
+                <!-- Filters -->
+                <section class="filters">
+                    <div class="filter-group">
+                        <label for="statusFilter"> 4:</label>
+                        <select id="statusFilter">
+                            <option value="all">4</option>
+                            <option value="initiate">Initiate</option>
+                            <option value="in-process">In-Process</option>
+                            <option value="finished">Finished</option>
+                            <option value="re-open">Re-Open</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="priorityFilter"> 4:</label>
+                        <select id="priorityFilter">
+                            <option value="all">4</option>
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Tickets Grid -->
+                <section class="tickets-container">
+                    <div id="ticketsGrid" class="tickets-grid">
+                        <!-- Tickets will be dynamically loaded here -->
+                    </div>
+                    <div id="loadingSpinner" class="loading-spinner hidden">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>4...</p>
+                    </div>
+                    <div id="emptyState" class="empty-state hidden">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>4</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- New Ticket Modal -->
+        <div id="newTicketModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-plus-circle"></i> 4</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="newTicketForm" class="modal-body">
+                    <div class="form-group">
+                        <label for="requesterName"> 4 *</label>
+                        <input type="text" id="requesterName" name="requesterName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority"> 4 *</label>
+                        <select id="priority" name="priority" required>
+                            <option value="">4</option>
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description"> 4 *</label>
+                        <textarea id="description" name="description" rows="4" required placeholder="4..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="photoUpload"> 4</label>
+                        <div class="photo-upload-area">
+                            <input type="file" id="photoUpload" name="photoUpload" accept="image/*">
+                            <div class="upload-preview">
+                                <i class="fas fa-camera"></i>
+                                <p>4</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary modal-cancel">4</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> 4
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ticket Detail Modal -->
+        <div id="ticketDetailModal" class="modal hidden">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h2><i class="fas fa-clipboard-list"></i> 4</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="ticket-info">
+                        <div class="ticket-header">
+                            <span class="ticket-id"></span>
+                            <span class="ticket-status"></span>
+                            <span class="ticket-priority"></span>
+                        </div>
+                        <div class="ticket-details">
+                            <p><strong>4:</strong> <span class="requester-name"></span></p>
+                            <p><strong>4:</strong> <span class="ticket-timestamp"></span></p>
+                            <p><strong>4:</strong> <span class="ticket-assignee"></span></p>
+                            <p><strong>4:</strong> <span class="ticket-description"></span></p>
+                            <div class="ticket-photo">
+                                <img src="" alt="4" class="ticket-image hidden">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-actions">
+                        <div class="status-actions">
+                            <button id="startWorkBtn" class="btn btn-success hidden">
+                                <i class="fas fa-play"></i> 4
+                            </button>
+                            <button id="finishWorkBtn" class="btn btn-primary hidden">
+                                <i class="fas fa-check"></i> 4
+                            </button>
+                            <button id="reopenBtn" class="btn btn-warning hidden">
+                                <i class="fas fa-undo"></i> 4
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chat-section">
+                        <div class="chat-header">
+                            <h3><i class="fas fa-comments"></i> 4</h3>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Chat messages will be loaded here -->
+                        </div>
+                        <div class="chat-input">
+                            <form id="chatForm">
+                                <input type="text" id="chatMessage" placeholder="4..." required>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="rating-section hidden" id="ratingSection">
+                        <h3><i class="fas fa-star"></i> 4</h3>
+                        <div class="rating-stars">
+                            <button class="star-btn" data-rating="1"><i class="fas fa-star"></i></button>
+                            <button class="star-btn" data-rating="2"><i class="fas fa-star"></i></button>
+                            <button class="star-btn" data-rating="3"><i class="fas fa-star"></i></button>
+                            <button class="star-btn" data-rating="4"><i class="fas fa-star"></i></button>
+                            <button class="star-btn" data-rating="5"><i class="fas fa-star"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>4...</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+</body>
+</html>

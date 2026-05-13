@@ -1,0 +1,86 @@
+{
+  "app": {
+    "name": "Maintenance Tracker",
+    "version": "1.0.0",
+    "description": "Smart Maintenance & Tracking Web App"
+  },
+  "api": {
+    "baseUrl": "https://script.google.com/macros/s/YOUR_SCRIPT_ID_HERE/exec",
+    "timeout": 30000,
+    "retryAttempts": 3
+  },
+  "features": {
+    "imageUpload": {
+      "maxFileSize": 5242880,
+      "allowedTypes": ["image/jpeg", "image/png", "image/gif", "image/webp"],
+      "compression": {
+        "enabled": true,
+        "maxWidth": 800,
+        "maxHeight": 800,
+        "quality": 0.7
+      }
+    },
+    "notifications": {
+      "lineNotify": false,
+      "browserNotifications": true,
+      "autoRefresh": {
+        "enabled": true,
+        "interval": 30000
+      }
+    },
+    "chat": {
+      "maxMessageLength": 500,
+      "allowedUsers": ["requester", "assignee", "admin"]
+    },
+    "rating": {
+      "enabled": true,
+      "scale": 5,
+      "requireCompletion": true
+    }
+  },
+  "ui": {
+    "theme": {
+      "primaryColor": "#2563eb",
+      "secondaryColor": "#64748b",
+      "successColor": "#22c55e",
+      "warningColor": "#f59e0b",
+      "dangerColor": "#ef4444",
+      "infoColor": "#3b82f6"
+    },
+    "layout": {
+      "mobileBreakpoint": 768,
+      "tabletBreakpoint": 1024,
+      "sidebarWidth": 280
+    },
+    "animations": {
+      "duration": 300,
+      "easing": "ease"
+    }
+  },
+  "security": {
+    "authentication": {
+      "enabled": true,
+      "method": "simple",
+      "sessionTimeout": 86400000
+    },
+    "cors": {
+      "enabled": true,
+      "origins": ["*"]
+    }
+  },
+  "storage": {
+    "localStorage": {
+      "prefix": "maintenance_tracker_",
+      "keys": {
+        "currentUser": "current_user",
+        "settings": "user_settings",
+        "lastActivity": "last_activity"
+      }
+    }
+  },
+  "development": {
+    "mockApi": true,
+    "debugMode": true,
+    "logLevel": "info"
+  }
+}
