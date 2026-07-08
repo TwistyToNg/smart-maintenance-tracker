@@ -3,3 +3,16 @@ node_modules/
 .DS_Store
 dist/
 .env
+
+# Security & Credentials
+.env
+*.pem
+*.key
+secrets.json
+credentials.json
+config.json
+__pycache__/
+.venv/
+.venv-dashboard/
+node_modules/
+.DS_Store
